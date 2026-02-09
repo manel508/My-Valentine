@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Indie+Flower&family=Inter:wght@400;600;800&family=Bebas+Neue&family=Outfit:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-valentine-pink: #E36888;
+  /* Blush */
+  --color-valentine-rose: #F08C21;
+  /* Tangerine */
+  --color-valentine-cream: #F2D88F;
+  /* Butter */
+  --color-valentine-mint: #B4B534;
+  /* Matcha */
+  --color-valentine-gold: #6698CC;
+  /* Sea */
+  --color-valentine-text: #2f2f2f;
+
+  --font-handwritten: "Caveat", cursive;
+  --font-playful: "Indie+Flower", cursive;
+  --font-editorial: "Bebas Neue", sans-serif;
+  --font-sans: "Outfit", sans-serif;
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  --animate-shimmer: shimmer 3s infinite linear;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer base {
+  body {
+    @apply bg-valentine-cream text-valentine-text font-sans antialiased overflow-x-hidden;
+    background-image:
+      url("https://www.transparenttextures.com/patterns/handmade-paper.png"),
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
+    background-blend-mode: multiply;
+
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-editorial uppercase tracking-tighter leading-none;
+  }
+}
+
+@layer components {
+  .scrapbook-paper {
+    @apply relative bg-white p-8 shadow-2xl;
+    box-shadow:
+      5px 5px 0px rgba(0, 0, 0, 0.1),
+      15px 15px 30px rgba(0, 0, 0, 0.05);
+  }
+
+  .scrapbook-rough-edge {
+    clip-path: polygon(0% 2%, 5% 0%, 10% 3%, 15% 1%, 20% 4%, 25% 1%, 30% 3%, 35% 0%, 40% 2%, 45% 1%, 50% 4%, 55% 1%, 60% 3%, 65% 0%, 70% 2%, 75% 1%, 80% 4%, 85% 1%, 90% 3%, 95% 0%, 100% 2%,
+        100% 98%, 95% 100%, 90% 97%, 85% 99%, 80% 96%, 75% 99%, 70% 97%, 65% 100%, 60% 98%, 55% 99%, 50% 96%, 45% 99%, 40% 97%, 35% 100%, 30% 98%, 25% 99%, 20% 96%, 15% 99%, 10% 97%, 5% 100%, 0% 98%);
+  }
+
+  .scrapbook-tape {
+    @apply absolute h-12 w-32 bg-white/40 backdrop-blur-sm shadow-sm z-10 mix-blend-overlay;
+    clip-path: polygon(0% 15%, 10% 0%, 90% 0%, 100% 15%, 100% 85%, 90% 100%, 10% 100%, 0% 85%);
+  }
+
+  .scrapbook-marker {
+    @apply font-handwritten relative inline-block;
+  }
+
+  .scrapbook-marker::after {
+    content: '';
+    @apply absolute left-0 bottom-1 w-full h-3 bg-valentine-gold/30 -z-10 -rotate-1;
+  }
+
+  .grain-overlay {
+    @apply fixed inset-0 pointer-events-none opacity-[0.03] z-[9999];
+    background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  }
+
+  .fairy-glow {
+    filter: drop-shadow(0 0 15px rgba(213, 61, 98, 0.4));
+    animation: glimmer 4s infinite ease-in-out;
+  }
+
+  @keyframes glimmer {
+
+    0%,
+    100% {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 25px rgba(226, 178, 74, 0.6));
+    }
+  }
+
+  .shimmer-text {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Precision Grid Board - Replica */
+  .grid-board {
+    background-color: #fff9ea;
+    background-image:
+      linear-gradient(rgba(180, 140, 60, 0.2) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(180, 140, 60, 0.2) 1px, transparent 1px);
+    background-size: 50px 50px;
+    border: 12px solid #f4e8d1;
+    box-shadow:
+      inset 0 0 100px rgba(0, 0, 0, 0.05),
+      15px 15px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Cloud/Wavy Note Shape - Replica */
+  .cloud-note {
+    --r: 25px;
+    /* radius */
+    --s: 40px;
+    /* size */
+    padding: 1.5rem 2rem;
+    mask:
+      radial-gradient(var(--r) at var(--r) 50%, #000 98%, #0000) 0 0/100% var(--s),
+      radial-gradient(var(--r) at calc(100% - var(--r)) 50%, #000 98%, #0000) 0 0/100% var(--s),
+      radial-gradient(var(--r) at 50% var(--r), #000 98%, #0000) 0 0/var(--s) 100%,
+      radial-gradient(var(--r) at 50% calc(100% - var(--r)), #000 98%, #0000) 0 0/var(--s) 100%,
+      linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
+    -webkit-mask:
+      radial-gradient(var(--r) at var(--r) 50%, #000 98%, #0000) 0 0/100% var(--s),
+      radial-gradient(var(--r) at calc(100% - var(--r)) 50%, #000 98%, #0000) 0 0/100% var(--s),
+      radial-gradient(var(--r) at 50% var(--r), #000 98%, #0000) 0 0/var(--s) 100%,
+      radial-gradient(var(--r) at 50% calc(100% - var(--r)), #000 98%, #0000) 0 0/var(--s) 100%,
+      linear-gradient(#000 0 0) 50% 50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)) no-repeat;
+  }
+
+  /* Specific Sticker Styling */
+  .sticker-glow {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+  }
+
+  /* Force hide default cursor everywhere */
+  button,
+  a,
+  [role="button"],
+  .cursor-pointer,
+  .cursor-grab,
+  .cursor-grabbing {
+    cursor: none !important;
+  }
+}
